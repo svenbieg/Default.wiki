@@ -28,7 +28,7 @@ public:
 
 private:
     UINT m_Length;
-    TCHAR m_Buffer[];
+    CHAR m_Buffer[];
 };
 
 String::String(LPCSTR value):
