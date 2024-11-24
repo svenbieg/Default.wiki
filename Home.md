@@ -31,10 +31,9 @@ private:
     CHAR m_Buffer[];
 };
 
-String::String(LPCSTR value):
-m_Length(sizeof(this)-sizeof(String)-1)
+String::String(LPCSTR value)
 {
-StringCopy(m_Buffer, m_Length+1, value);
+m_Length=StringCopy(m_Buffer, 0, value);
 }
 
 std::size_t String::String(LPCSTR value)
