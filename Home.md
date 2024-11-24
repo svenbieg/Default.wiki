@@ -48,7 +48,7 @@ return sizeof(String)+len+1;
 
 ## Events
 
-The first argument of an event is the owner, followed by additional arguments.
+The first argument of an event is the owner, followed by optional additional arguments.
 
 ```cpp
 class Bool: public Object
