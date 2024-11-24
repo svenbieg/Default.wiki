@@ -1,17 +1,17 @@
-This is my standard-library for C++ applications.
-
 ## Handles
 
 Handles are intelligent pointers to reference-counted objects.<br />
-When there is no more handle, the object is deleted automatically.<br />
+When there is no more handle, the object is deleted automatically.
+> [!WARNING]
+> ISO C++ does not yet recognize handles
 
 ```cpp
-auto str=new String("abc"); // ISO C++ does not yet recognize handles
-Handle<String> str=new String("abc"); // This does the trick
+auto str=new String("abc"); // Possible memory-leak
+Handle<String> str=new String("abc"); // Workaround
 ```
 
 <br />
-Variable-sized objects with handles should be possible in the future.<br />
+Variable-sized objects with handles should be possible in the future.
 
 ```cpp
 class Object
@@ -44,9 +44,11 @@ return sizeof(String)+len+1;
 }
 ```
 
+<br />
+
 ## Events
 
-The first argument of an event is the owner, followed by additional arguments.<br />
+The first argument of an event is the owner, followed by additional arguments.
 
 ```cpp
 class Bool: public Object
@@ -57,7 +59,7 @@ public:
 ```
 
 <br />
-Event-handlers can be static or member-functions.<br />
+Event-handlers can be static or member-functions.
 
 ```cpp
 VOID OnValueChanged();
@@ -78,7 +80,9 @@ value->Changed.Add(this, &Example::OnValueChanged); // Member-function
 ```
 
 <br />
-If Your event-handler is a member-function, You have to remove it manually in the destructor.<br />
+
+> [!IMPORTANT]
+> If Your event-handler is a member-function, You have to remove it manually in the destructor
 
 ```cpp
 Example::~Example()
