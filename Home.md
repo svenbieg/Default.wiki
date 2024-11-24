@@ -11,11 +11,37 @@ Handle<String> str=new String("abc"); // This does the trick
 ```
 
 <br />
-Variable sized objects with handles should be possible in the future.<br />
+Variable-sized objects with handles should be possible in the future.<br />
 
 ```
-std::size_t String::operator new(LPCSTR value);
-Handle<String> String::operator new(std::size_t size);
+class Object
+{
+public:
+    template <class _obj_t> inline Handle<_obj_t> operator new(std::size_t Size) { return (_obj_t*)::operator new(Size); }
+};
+
+class String: public Object
+{
+public:
+    String(LPCSTR Value);
+    std::size_t String::operator new(LPCSTR Value);
+
+private:
+    UINT m_Length;
+    TCHAR m_Buffer[];
+};
+
+String::String(LPCSTR value):
+m_Length(sizeof(this)-sizeof(String)-1)
+{
+StringCopy(m_Buffer, m_Length+1, value);
+}
+
+std::size_t String::operator new(LPCSTR value)
+{
+UINT len=StringLength(value);
+return sizeof(String)+len+1;
+}
 ```
 
 ## Events
