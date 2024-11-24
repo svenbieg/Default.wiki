@@ -1,7 +1,7 @@
 ## Handles
 
 Handles are intelligent pointers to reference-counted objects.<br />
-When there is no more handle, the object is deleted automatically.
+When the last handle is released, the object is deleted automatically.
 > [!WARNING]
 > ISO C++ does not yet recognize handles.
 
