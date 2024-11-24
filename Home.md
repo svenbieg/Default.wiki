@@ -3,7 +3,7 @@
 Handles are intelligent pointers to reference-counted objects.<br />
 When there is no more handle, the object is deleted automatically.
 > [!WARNING]
-> ISO C++ does not yet recognize handles
+> ISO C++ does not yet recognize handles.
 
 ```cpp
 auto str=new String("abc"); // Possible memory-leak
@@ -82,7 +82,7 @@ value->Changed.Add(this, &Example::OnValueChanged); // Member-function
 <br />
 
 > [!IMPORTANT]
-> If Your event-handler is a member-function, You have to remove it manually in the destructor
+> If Your event-handler is a member-function, You have to remove it manually in the destructor.
 
 ```cpp
 Example::~Example()
