@@ -24,7 +24,7 @@ class String: public Object
 {
 public:
     String(LPCSTR Value);
-    std::size_t String::operator new(LPCSTR Value);
+    std::size_t String(LPCSTR Value);
 
 private:
     UINT m_Length;
@@ -37,7 +37,7 @@ m_Length(sizeof(this)-sizeof(String)-1)
 StringCopy(m_Buffer, m_Length+1, value);
 }
 
-std::size_t String::operator new(LPCSTR value)
+std::size_t String::String(LPCSTR value)
 {
 UINT len=StringLength(value);
 return sizeof(String)+len+1;
