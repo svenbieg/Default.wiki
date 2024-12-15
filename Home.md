@@ -9,43 +9,6 @@ When the last handle is released, the object is deleted automatically.
 auto str=new String("abc"); // Possible memory-leak
 Handle<String> str=new String("abc"); // Workaround
 ```
-
-<br />
-Variable-sized objects with handles should be possible in the future.
-
-```cpp
-class Object
-{
-public:
-    template <class _obj_t> inline Handle<_obj_t> operator new(std::size_t Size)
-        {
-        return (_obj_t*)::operator new(Size);
-        }
-};
-
-class String: public Object
-{
-public:
-    String(LPCSTR Value);
-    std::size_t String(LPCSTR Value);
-
-private:
-    UINT m_Length;
-    CHAR m_Buffer[];
-};
-
-String::String(LPCSTR value)
-{
-m_Length=StringCopy(m_Buffer, 0, value);
-}
-
-std::size_t String::String(LPCSTR value)
-{
-UINT len=StringLength(value);
-return sizeof(String)+len+1;
-}
-```
-
 <br />
 
 <h2>Events</h2>
