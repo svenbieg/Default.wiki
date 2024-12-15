@@ -17,7 +17,10 @@ Variable-sized objects with handles should be possible in the future.
 class Object
 {
 public:
-    template <class _obj_t> inline Handle<_obj_t> operator new(std::size_t Size) { return (_obj_t*)::operator new(Size); }
+    template <class _obj_t> inline Handle<_obj_t> operator new(std::size_t Size)
+        {
+        return (_obj_t*)::operator new(Size);
+        }
 };
 
 class String: public Object
