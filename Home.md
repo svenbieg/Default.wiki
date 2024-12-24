@@ -13,7 +13,7 @@ Handle<String> str=new String("abc"); // Workaround
 
 <h2>Events</h2>
 
-The first argument of an event is the owner, followed by optional additional arguments.
+The first argument of an event is the owner, followed by optional additional arguments.<br />
 
 ```cpp
 class Bool: public Object
@@ -24,7 +24,8 @@ public:
 ```
 
 <br />
-Event-handlers can be static or member-functions.
+Event-handlers can be static or member-functions.<br />
+<br />
 
 ```cpp
 VOID OnValueChanged();
@@ -36,12 +37,13 @@ VOID Example::OnValueChanged(Bool* Sender, BOOL Value);
 ```
 
 <br />
-You can add event-handlers to an event.
+You can add event-handlers to an event.<br />
+<br />
 
 ```cpp
 Handle<Bool> value=new Bool();
-value->Changed.Add(OnValueChanged); // Static
-value->Changed.Add(this, &Example::OnValueChanged); // Member-function
+value->Changed.Add(OnValueChanged); // Procedure
+value->Changed.Add(this, &Example::OnValueChanged); // Member-procedure
 ```
 
 <br />
