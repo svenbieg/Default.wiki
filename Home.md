@@ -36,7 +36,7 @@ VOID Example::OnValueChanged(Bool* Sender, BOOL Value);
 ```
 
 <br />
-You can add event-handlers to an event like this:
+You can add event-handlers to an event.
 
 ```cpp
 Handle<Bool> value=new Bool();
