@@ -1,16 +1,3 @@
-<h2>Handles</h2>
-
-Handles are intelligent pointers to reference-counted objects.<br />
-When the last handle is released, the object is deleted automatically.
-> [!WARNING]
-> ISO C++ does not yet recognize handles.
-
-```cpp
-auto str=new String("abc"); // Possible memory-leak
-Handle<String> str=new String("abc"); // Workaround
-```
-<br />
-
 <h2>Events</h2>
 
 The first argument of an event is the owner, followed by optional additional arguments.<br />
