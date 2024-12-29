@@ -28,7 +28,7 @@ You can add event-handlers to an event.<br />
 <br />
 
 ```cpp
-Handle<Bool> value=new Bool();
+auto value=Bool::Create();
 value->Changed.Add(OnValueChanged); // Procedure
 value->Changed.Add(this, &Example::OnValueChanged); // Member-procedure
 ```
