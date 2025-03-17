@@ -1,3 +1,18 @@
+<h2>Handles</h2>
+
+<p>
+Handles are intelligent pointers to reference-counted objects.<br />
+
+```cpp
+auto str=String::Create("abc"); // Handle<String>
+```
+
+You can forward Your handle to lists and maps in different tasks.<br />
+Your objects are deleted automatically when no longer needed,<br />
+even when an exception is thrown.
+</p>
+<br />
+
 <h2>Events</h2>
 
 The first argument of an event is the owner, followed by optional additional arguments.<br />
