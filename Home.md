@@ -59,6 +59,6 @@ value->Changed.Add(this, &Example::OnValueChanged); // Member-procedure
 ```cpp
 Example::~Example()
 {
-g_Value->Changed.Remove(this);
+m_SystemTimer->Triggered.Remove(this);
 }
 ```
