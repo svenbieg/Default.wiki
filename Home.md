@@ -3,6 +3,9 @@
 <p>
 Handles are intelligent pointers to reference-counted objects.<br />
 
+> [!NOTE]
+> No need to take care.
+
 ```cpp
 auto str=String::Create("abc"); // Handle<String>
 ```
