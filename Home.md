@@ -11,10 +11,8 @@ auto str=String::Create("abc"); // Handle<String>
 ```
 
 You can forward Your handle to lists and maps in different tasks and return.<br />
-Your objects are deleted automatically when no longer needed, even when an exception is thrown.<br />
-There is no garbage and no garbage-collection.
+Your objects are deleted automatically when no longer needed, even when an exception is thrown.
 </p>
-<br />
 
 <h2>Events</h2>
 
