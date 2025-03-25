@@ -4,14 +4,13 @@
 Handles are intelligent pointers to reference-counted objects.<br />
 
 > [!NOTE]
-> No need to take care.
+> Your objects are deleted automatically when no longer needed.
 
 ```cpp
-auto str=String::Create("abc"); // Handle<String>
+auto str=String::Create("%i items", count); // Handle<String>
+Console::Print(str);
+return; // Delete string
 ```
-
-You can forward Your handle to lists and maps in different tasks and return.<br />
-Your objects are deleted automatically when no longer needed, even when an exception is thrown.
 </p>
 
 <h2>Events</h2>
