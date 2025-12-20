@@ -45,6 +45,7 @@ Example::~Example()
 m_SystemTimer->Triggered.Remove(this);
 }
 ```
+<br />
 </p>
 
 <h2>Handles</h2>
