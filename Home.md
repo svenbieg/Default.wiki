@@ -1,20 +1,6 @@
-<h2>Handles</h2>
-
-<p>
-Handles are intelligent pointers to reference-counted objects.<br />
-
-> [!NOTE]
-> Your objects are deleted automatically when no longer needed.
-
-```cpp
-auto str=String::Create("%i items", count); // Handle<String>
-Console::Print(str);
-return; // Delete string
-```
-</p>
-
 <h2>Events</h2>
 
+<p>
 The first argument of an event is the owner, followed by optional additional arguments.<br />
 
 ```cpp
@@ -59,3 +45,19 @@ Example::~Example()
 m_SystemTimer->Triggered.Remove(this);
 }
 ```
+</p>
+
+<h2>Handles</h2>
+
+<p>
+Handles are intelligent pointers to reference-counted objects.<br />
+
+> [!NOTE]
+> Your objects are deleted automatically when no longer needed.
+
+```cpp
+auto str=String::Create("%i items", count); // Handle<String>
+Console::Print(str);
+return; // Delete string
+```
+</p>
