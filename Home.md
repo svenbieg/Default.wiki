@@ -42,7 +42,7 @@ value->Changed.Add(this, &Example::OnValueChanged); // Member-procedure
 ```cpp
 Example::~Example()
 {
-m_SystemTimer->Triggered.Remove(this);
+m_Clock->Second.Remove(this);
 }
 ```
 <br />
