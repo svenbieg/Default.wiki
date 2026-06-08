@@ -1,7 +1,7 @@
 <h2>Events</h2>
 
 <p>
-The first argument of an event is the owner, followed by optional additional arguments.<br />
+The first argument of an event is the sender, followed by optional additional arguments.<br />
 
 ```cpp
 class Bool: public Object
@@ -51,7 +51,7 @@ m_Clock->Second.Remove(this);
 <h2>Handles</h2>
 
 <p>
-Handles are intelligent pointers to reference-counted objects.<br />
+Handles are smart pointers to reference-counted objects.<br />
 
 > [!NOTE]
 > Your objects are deleted automatically when no longer needed.
